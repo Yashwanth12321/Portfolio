@@ -1,33 +1,11 @@
-export type Skill = {
-    name:string;
-}
-
-export const skills: Skill[] = [
-    {
-        name:"React.js"
-    },
-    {
-        name:"TypeScript/JavaScript"
-    },
-    {
-        name:"Ui libraries"
-    },
-    {
-        name:"Node.js"
-    },
-    {
-        name:"Express.js"
-    },
-    {
-        name:"SQL/NoSQL Databases"
-    },
-    {
-        name:"AWS"
-    },
-    {
-        name:"Python"
-    },
-    {
-        name:"C/C++"
-    }
-]   
+export const skills = [
+  "React.js",
+  "TypeScript/JavaScript",
+  "Ui libraries",
+  "Node.js",
+  "Express.js",
+  "SQL/NoSQL Databases",
+  "AWS",
+  "Python",
+  "C/C++",
+];

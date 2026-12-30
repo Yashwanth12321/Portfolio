@@ -29,17 +29,13 @@ export function ProjectCard({ project }: { project: Project }) {
   return (
     <div className="flex flex-col justify-between space-y-4 border border-zinc-800 rounded-md p-6 hover:scale-105 transition-all h-full">
       <div className="w-[300px] h-[200px] overflow-hidden rounded-md">
-        {image ? (
-          <Image
-            src={image}
-            width={300}
-            height={200}
-            alt={title}
-            className="object-cover w-full h-full"
-          />
-        ) : (
-          <Image src="/globe.svg" width={100} height={100} alt={title} className="mx-auto" />
-        )}
+        <Image
+          src={image}
+          width={300}
+          height={200}
+          alt={title}
+          className="object-cover w-full h-full"
+        />
       </div>
 
       <h1 className="text-lg">{title}</h1>
