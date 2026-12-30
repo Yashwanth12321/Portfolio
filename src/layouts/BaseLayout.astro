@@ -12,9 +12,11 @@ interface Props {
   title?: string;
   description?: string;
   noindex?: boolean;
+  /** The floating dock. The home page has its own toolbar instead. */
+  dock?: boolean;
 }
 
-const { title, description = site.description, noindex = false } = Astro.props;
+const { title, description = site.description, noindex = false, dock = true } = Astro.props;
 
 const fullTitle = title ? `${title} | ${site.name}` : `${site.name} | ${site.role}`;
 
@@ -49,9 +51,13 @@ const socialImage =
     <slot name="head" />
   </head>
   <body class="antialiased">
-    <div class="fixed bottom-10 left-0 w-full z-50">
-      <NavDock client:idle />
-    </div>
+    {
+      dock && (
+        <div class="fixed bottom-10 left-0 w-full z-50">
+          <NavDock client:idle />
+        </div>
+      )
+    }
     <slot />
     <Analytics />
   </body>

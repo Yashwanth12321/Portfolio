@@ -1,0 +1,17 @@
+---
+import Icon from "@/components/home/Icon.astro";
+import { site } from "@/data/site";
+
+interface Props {
+  repo: string;
+  /** The project, for people who hear the link on its own. */
+  name: string;
+}
+
+const { repo, name } = Astro.props;
+---
+
+<div class="foot">
+  <a target="_blank" rel="noopener" href={`https://github.com/${site.githubUser}/${repo}`}
+    aria-label={`Source for ${name}`}>Source<Icon name="out" /></a>
+</div>

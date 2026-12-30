@@ -1,0 +1,38 @@
+---
+import FeaturedCard from "@/components/home/FeaturedCard.astro";
+import Icon from "@/components/home/Icon.astro";
+import SourceLink from "@/components/home/SourceLink.astro";
+import Stack from "@/components/home/Stack.astro";
+import { featuredProjects, smallProjects } from "@/data/home";
+---
+
+<section id="projects">
+  <h2>Projects</h2>
+  <div id="cards">
+    {featuredProjects.map((project) => <FeaturedCard project={project} />)}
+  </div>
+
+  <details id="box">
+    <summary><span>View more</span><Icon name="down" /></summary>
+    <div id="more" class="face">
+      {
+        smallProjects.map(({ name, summary, points, stack, repo }) => (
+          <details>
+            <summary>
+              <h3>{name}</h3>
+              <p>{summary}</p>
+              <Icon name="down" />
+            </summary>
+            <div class="body">
+              {points.map((point) => (
+                <p>{point}</p>
+              ))}
+              <Stack items={stack} />
+              {repo && <SourceLink repo={repo} name={name} />}
+            </div>
+          </details>
+        ))
+      }
+    </div>
+  </details>
+</section>

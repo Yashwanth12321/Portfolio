@@ -1,0 +1,777 @@
+/* The home page: one starry sky, one grid, one surface. */
+:root {
+  --night: #040608;
+  --surface: #0b1115;
+  --line: #243036;
+  --edge: #43545d;
+  --band: #18242b;
+  --bone: #eceee7;
+  --dim: #a9b2b3;
+  --faint: #7f8b8e; /* labels only, on a card */
+  --gold: #efcb74;
+  --ease: cubic-bezier(0.2, 0.75, 0.2, 1);
+  /* one gap between the two columns of the page, and one between its sections */
+  --gutter: 24px;
+  --between: clamp(52px, 5.5vw, 76px);
+  --pad: clamp(18px, 2.2vw, 26px);
+  --n: 7px;
+  /* the type scale, in rem so that it follows the reader's own text size */
+  --name: clamp(2.125rem, 3.5vw, 3rem);
+  --section: clamp(1.75rem, 2.7vw, 2.25rem);
+  --title: 1.25rem; /* a project or a job */
+  --lead: 1.3125rem; /* the role, and "Lately" */
+  --text: 1.125rem; /* the bio, and the first line about anything */
+  --small: 1rem; /* details, stacks, links and buttons */
+  --tiny: 0.875rem; /* dates, terminals and the system line */
+  --bar: 62px;
+}
+* {
+  box-sizing: border-box;
+  min-width: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+::selection {
+  background: var(--gold);
+  color: var(--night);
+}
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--bar) + 26px);
+  scrollbar-color: var(--line) var(--night);
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  background: var(--night);
+  color: var(--bone);
+  color-scheme: dark;
+  font:
+    400 var(--small) / 1.5 var(--font-quantico),
+    ui-sans-serif,
+    sans-serif;
+  overflow-x: clip;
+}
+h1,
+h2,
+h3,
+p,
+ul,
+dl,
+dd,
+figure {
+  margin: 0;
+  padding: 0;
+  font-weight: 400;
+}
+ul {
+  list-style: none;
+}
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+p,
+li,
+.stack span {
+  text-wrap: pretty;
+}
+a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+  text-decoration-thickness: 1px;
+}
+a:active,
+button:active,
+summary:active {
+  color: var(--gold);
+}
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+/* the sky is one fixed layer: nothing in it moves when the page does */
+#stream,
+#events {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 100vw;
+  height: 100vh;
+  height: 100lvh;
+  pointer-events: none;
+}
+#stream {
+  z-index: -2;
+  opacity: var(--lit, 0.76);
+  transition: opacity 2s;
+}
+#events {
+  z-index: -1;
+}
+
+.wrap {
+  width: min(1020px, 100vw - 2 * clamp(20px, 4vw, 56px));
+  margin-inline: auto;
+}
+.row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 var(--gutter);
+}
+
+/* top and bottom bars are the same bar */
+.bar {
+  --x: 14px;
+  /* grows with the reader's text size, but never past what one line of a phone can hold */
+  font-size: min(var(--small), 5vw);
+  background: var(--surface);
+}
+footer {
+  border-top: 1px solid var(--edge);
+}
+.bar .wrap {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0 28px;
+  min-height: var(--bar);
+}
+.bar nav {
+  display: flex;
+}
+.bar nav,
+.bar .wrap > a {
+  margin-inline: calc(-1 * var(--x));
+}
+/* one button for the bar links and Source: a 44px target around a 36px face */
+.bar a,
+.foot a {
+  position: relative;
+  isolation: isolate;
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 var(--x, 14px);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.bar a::before,
+.foot a::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 4px 0;
+  border: 1px solid transparent;
+  transition:
+    background 0.2s,
+    border-color 0.2s;
+}
+.foot a::before {
+  border-color: var(--edge);
+}
+.bar a:active,
+.foot a:active {
+  color: var(--night);
+}
+.bar a:active::before,
+.foot a:active::before {
+  background: var(--gold);
+  border-color: var(--gold);
+}
+@media (any-hover: hover) {
+  .bar a:hover,
+  .foot a:hover {
+    color: var(--night);
+  }
+  .bar a:hover::before,
+  .foot a:hover::before {
+    background: var(--gold);
+    border-color: var(--gold);
+  }
+}
+/* the name is text, not a button: only the letters light up */
+.bar .wrap > a::before {
+  content: none;
+}
+.bar .wrap > a:active {
+  color: var(--gold);
+}
+@media (any-hover: hover) {
+  .bar .wrap > a:hover {
+    color: var(--gold);
+  }
+}
+header {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  border-bottom: 1px solid var(--edge);
+}
+footer p {
+  text-align: center;
+  color: var(--dim);
+}
+#sys {
+  all: unset;
+  box-sizing: border-box;
+  cursor: pointer;
+  height: max(44px, 2.7em);
+  display: grid;
+  place-items: center;
+  text-align: center;
+  font-size: min(var(--tiny), 4.4vw);
+  line-height: 1.3;
+  text-wrap: balance;
+}
+#sys:focus-visible {
+  outline: 2px solid var(--gold);
+}
+#sys.new span {
+  animation:
+    type 0.6s steps(24),
+    cool 2.4s;
+}
+@keyframes type {
+  from {
+    clip-path: inset(0 50%);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes cool {
+  0%,
+  40% {
+    color: var(--gold);
+  }
+}
+
+#top {
+  align-items: start;
+  padding-block: 48px var(--between);
+}
+#top img {
+  display: block;
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  margin-bottom: 20px;
+}
+h1 {
+  font-size: var(--name);
+  line-height: 1.06;
+}
+h2 {
+  font-size: var(--section);
+  line-height: 1.15;
+}
+.role {
+  font-size: var(--lead);
+  margin-top: 10px;
+}
+.like {
+  font-size: var(--text);
+  color: var(--dim);
+  margin-top: 20px;
+  max-width: 27em;
+}
+.like + .like {
+  margin-top: 12px;
+}
+/* a soft shade that travels with the words, so the bright dust never sits right behind them */
+#top > div {
+  position: relative;
+}
+#top > div::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -24px calc(-1 * clamp(20px, 4vw, 32px));
+  background: var(--night);
+  opacity: 0.6;
+  filter: blur(26px);
+  pointer-events: none;
+}
+/* a 44px target around a line of text */
+#lately a,
+#lately li > span {
+  font-size: var(--text);
+}
+#lately a {
+  justify-self: start;
+  margin-block: -9px;
+  padding-block: 9px;
+}
+/* its heading sits level with the role, under the portrait and the name */
+#lately {
+  margin-top: calc(118px + 1.06 * var(--name) + 0.175 * var(--lead));
+}
+#lately h2 {
+  font-size: var(--lead);
+  color: var(--gold);
+}
+#lately #quiet {
+  margin-top: 8px;
+}
+#lately ul {
+  margin-top: 12px;
+  display: grid;
+  gap: 14px;
+}
+#lately li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0 20px;
+  align-items: baseline;
+}
+#lately .closed {
+  color: var(--dim);
+}
+#lately time {
+  color: var(--dim);
+  font-size: var(--tiny);
+}
+#lately p {
+  grid-column: 1/-1;
+  color: var(--dim);
+  line-height: 1.45;
+}
+
+/* one surface for everything that holds a project or a job */
+.face {
+  position: relative;
+  isolation: isolate;
+}
+.face::before,
+.face::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: var(--edge);
+  clip-path: polygon(
+    0 calc(var(--n) * 2),
+    var(--n) calc(var(--n) * 2),
+    var(--n) var(--n),
+    calc(var(--n) * 2) var(--n),
+    calc(var(--n) * 2) 0,
+    100% 0,
+    100% calc(100% - var(--n) * 2),
+    calc(100% - var(--n)) calc(100% - var(--n) * 2),
+    calc(100% - var(--n)) calc(100% - var(--n)),
+    calc(100% - var(--n) * 2) calc(100% - var(--n)),
+    calc(100% - var(--n) * 2) 100%,
+    0 100%
+  );
+}
+.face::after {
+  inset: 1px;
+  background: var(--surface);
+}
+
+/* the title bar: its own tone, its own colour, and a line under it */
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 20px;
+  min-height: 52px;
+  margin: 1px calc(1px - var(--pad)) 0;
+  padding: 6px calc(var(--pad) - 1px);
+  background: var(--band);
+  border-bottom: 1px solid var(--edge);
+  clip-path: polygon(
+    0 calc(var(--n) * 2),
+    var(--n) calc(var(--n) * 2),
+    var(--n) var(--n),
+    calc(var(--n) * 2) var(--n),
+    calc(var(--n) * 2) 0,
+    100% 0,
+    100% 100%,
+    0 100%
+  );
+}
+
+/* a card: screen, words, then a foot that lines up with its neighbour's */
+#cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--gutter);
+  margin-top: 22px;
+}
+.card {
+  grid-row: span 5;
+  display: grid;
+  grid-template-rows: subgrid;
+  row-gap: 0;
+  padding: 0 var(--pad) calc(var(--pad) - 6px);
+}
+.card figure {
+  margin-top: var(--pad);
+}
+.card video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1120/700;
+  object-fit: cover;
+}
+.card h3 {
+  font-size: var(--title);
+  line-height: 1.18;
+}
+.words {
+  padding: 20px 0 22px;
+}
+.gist {
+  font-size: var(--text);
+  line-height: 1.3;
+  text-wrap: balance;
+}
+.words ul {
+  margin-top: 14px;
+  display: grid;
+  gap: 9px;
+  color: var(--dim);
+  line-height: 1.45;
+}
+.stack {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  line-height: 1.45;
+}
+.stack b {
+  font-weight: 400;
+  color: var(--faint);
+}
+.stack span {
+  color: var(--dim);
+}
+.foot {
+  display: flex;
+  margin-top: 12px;
+}
+.github {
+  margin-top: 22px;
+}
+.foot a:not(:hover, :active) {
+  color: var(--gold);
+}
+.foot a {
+}
+@media (any-hover: none) {
+  .foot a:not(:active) {
+    color: var(--gold);
+  }
+}
+svg {
+  display: block;
+  flex: none;
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+}
+.hold {
+  all: unset;
+  flex: none;
+  cursor: pointer;
+  color: var(--bone);
+  min-width: 44px;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+  text-decoration-thickness: 1px;
+}
+.hold:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+.term {
+  background: #030507;
+  height: 100%;
+  min-height: 220px;
+  padding: 20px clamp(14px, 1.8vw, 22px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  font-size: var(--tiny);
+  line-height: 1.4;
+}
+/* only matters when the reader has made the text very large */
+h3,
+.stack span,
+.term dd {
+  overflow-wrap: anywhere;
+}
+.term dl {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 4px 16px;
+  margin-top: 10px;
+}
+.term dt,
+.term .ja {
+  color: var(--gold);
+}
+.term dd,
+.term .ask,
+.term .log {
+  color: var(--dim);
+}
+.term .say {
+  font-size: clamp(1.5rem, 2.3vw, 1.9375rem);
+  line-height: 1.25;
+}
+.term .ja {
+  margin-bottom: 16px;
+}
+.play > *,
+.play dl > * {
+  animation: line 0.45s var(--ease) backwards;
+  animation-delay: calc(var(--i, 0) * 90ms);
+}
+@keyframes line {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+/* view more: a small control under the last card, and the list it lays out */
+summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+summary::-webkit-details-marker {
+  display: none;
+}
+summary svg {
+  margin-left: auto;
+  color: var(--gold);
+  transition: transform 0.4s var(--ease);
+}
+details[open] > summary > svg {
+  transform: rotate(180deg);
+}
+#box {
+  margin-top: 14px;
+}
+#box > summary {
+  width: max-content;
+  margin-left: auto;
+  min-height: 44px;
+  gap: 10px;
+}
+#more {
+  margin-top: 10px;
+}
+#more details + details {
+  border-top: 1px solid var(--line);
+}
+#more summary {
+  min-height: 58px;
+  padding: 12px var(--pad);
+}
+/* inside the row: the drop-down cuts off anything drawn around it */
+#more summary:focus-visible {
+  outline-offset: -3px;
+}
+/* the second column starts under the text of the right-hand card */
+#more h3 {
+  flex: 0 0 calc(50% + var(--gutter) / 2 + var(--pad) - 14px);
+  font-size: var(--text);
+  line-height: 1.3;
+  transition: color 0.3s;
+}
+#more [open] h3 {
+  color: var(--gold);
+}
+#more summary p {
+  color: var(--dim);
+  line-height: 1.35;
+}
+#more .body {
+  padding: 2px var(--pad) 12px;
+  display: grid;
+  gap: 7px;
+  line-height: 1.45;
+  margin-left: calc(50% + var(--gutter) / 2);
+}
+#more .stack {
+  margin-top: 10px;
+  padding-top: 12px;
+}
+#more .foot {
+  margin-top: 2px;
+}
+@supports (interpolate-size: allow-keywords) {
+  :root {
+    interpolate-size: allow-keywords;
+  }
+  details::details-content {
+    height: 0;
+    overflow: clip;
+    transition:
+      height 0.4s var(--ease),
+      content-visibility 0.4s allow-discrete;
+  }
+  details[open]::details-content {
+    height: auto;
+  }
+}
+
+#work {
+  padding-block: var(--between);
+}
+#work .face {
+  margin-top: 22px;
+  padding: 0 var(--pad);
+}
+/* the gap puts the second column under the text of the right-hand card */
+#work article {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px calc(var(--gutter) + 2 * var(--pad));
+  align-items: first baseline;
+  padding-block: var(--pad);
+}
+#work article + article {
+  border-top: 1px solid var(--line);
+}
+#work h3 {
+  margin-bottom: 6px;
+  font-size: var(--title);
+  line-height: 1.18;
+}
+#work .when {
+  color: var(--dim);
+}
+#work ul {
+  display: grid;
+  gap: 8px;
+}
+#work li {
+  line-height: 1.5;
+}
+#work .stack {
+  margin-top: 14px;
+  padding-top: 0;
+  border: 0;
+}
+
+@media (max-width: 819px) {
+  .row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #top {
+    padding-top: 34px;
+    gap: 32px;
+  }
+  #lately {
+    margin-top: 0;
+  }
+  #more summary {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 2px 14px;
+  }
+  #more summary p {
+    grid-row: 2;
+  }
+  #more summary svg {
+    grid-row: 1/3;
+    grid-column: 2;
+  }
+  #more .body {
+    margin-left: 0;
+  }
+}
+@media (pointer: coarse) {
+  .bar nav a {
+    min-width: 44px;
+    justify-content: flex-end;
+  }
+}
+@media (max-width: 699px) {
+  :root {
+    --bar: 96px;
+  }
+  #cards,
+  #work article {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  header.bar .wrap {
+    grid-template-columns: 1fr auto;
+    grid-template-rows: 50px minmax(46px, auto);
+  }
+  #sys {
+    grid-row: 2;
+    grid-column: 1/-1;
+    place-items: start;
+    text-align: left;
+  }
+  footer.bar .wrap {
+    min-height: 62px;
+    grid-template-columns: 1fr auto;
+  }
+  footer .wrap > a {
+    display: none;
+  }
+  footer p {
+    text-align: left;
+  }
+}
+@media (max-height: 500px) {
+  header {
+    position: static;
+  }
+  html {
+    scroll-padding-top: 20px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after,
+  *::details-content {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+@media (max-width: 374px) {
+  .term dl {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .term dt {
+    margin-top: 5px;
+  }
+  .bar .wrap {
+    column-gap: 14px;
+  }
+  .bar {
+    --x: 8px;
+  }
+  footer.bar p {
+    font-size: var(--tiny);
+  }
+}

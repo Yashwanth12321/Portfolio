@@ -1,0 +1,25 @@
+---
+const commands = [
+  ["/summarize", "Generate repo summary"],
+  ["/explain <file>", "Explain what a file does"],
+  ["/find <function>", "Find function definition and purpose"],
+  ["/how-does <feat>", "How a feature works in the repo"],
+  ["/history", "Show previous Q&A"],
+  ["/export", "Save to chat_history.md"],
+];
+---
+
+<div class="term">
+  <p>Welcome to RepoChat! or type /help</p>
+  <p class="ask">Ask something about the repo: /help</p>
+  <dl>
+    {
+      commands.map(([command, meaning]) => (
+        <>
+          <dt>{command}</dt>
+          <dd>{meaning}</dd>
+        </>
+      ))
+    }
+  </dl>
+</div>

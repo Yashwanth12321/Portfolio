@@ -1,7 +1,8 @@
 import react from "@astrojs/react";
 import sitemap from "@astrojs/sitemap";
+import vercel from "@astrojs/vercel";
 import tailwindcss from "@tailwindcss/vite";
-import { defineConfig, fontProviders } from "astro/config";
+import { defineConfig, envField, fontProviders } from "astro/config";
 
 const vercelHost = process.env.VERCEL_PROJECT_PRODUCTION_URL;
 const site = process.env.SITE_URL ?? (vercelHost && `https://${vercelHost}`);
@@ -10,6 +11,13 @@ const unlisted = ["/about"];
 
 export default defineConfig({
   site,
+  adapter: vercel(),
+  env: {
+    schema: {
+      // Lets "Lately" see private repos. Optional: without it, only public ones appear.
+      GITHUB_TOKEN: envField.string({ context: "server", access: "secret", optional: true }),
+    },
+  },
   trailingSlash: "never",
   prefetch: { prefetchAll: true },
   integrations: [

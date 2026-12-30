@@ -1,0 +1,45 @@
+---
+import RepoTerminal from "@/components/home/RepoTerminal.astro";
+import SourceLink from "@/components/home/SourceLink.astro";
+import Stack from "@/components/home/Stack.astro";
+import VoiceTerminal from "@/components/home/VoiceTerminal.astro";
+import type { FeaturedProject } from "@/data/home";
+
+interface Props {
+  project: FeaturedProject;
+}
+
+const { id, name, gist, points, stack, repo, recording } = Astro.props.project;
+---
+
+<article class="card face" id={id}>
+  <div class="head">
+    <h3>{name}</h3>
+    {recording && <button class="hold" type="button" aria-label={`Play ${name}`}>Play</button>}
+  </div>
+  <figure>
+    {
+      recording && (
+        <video
+          src={recording.src}
+          poster={recording.poster}
+          aria-label={recording.label}
+          muted
+          loop
+          playsinline
+          preload="metadata"
+        />
+      )
+    }
+    {id === "repo" && <RepoTerminal />}
+    {id === "voice" && <VoiceTerminal />}
+  </figure>
+  <div class="words">
+    <p class="gist">{gist}</p>
+    <ul>
+      {points.map((point) => <li>{point}</li>)}
+    </ul>
+  </div>
+  <Stack items={stack} />
+  <SourceLink repo={repo} name={name} />
+</article>

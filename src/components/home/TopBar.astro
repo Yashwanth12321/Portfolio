@@ -1,0 +1,17 @@
+---
+import { site } from "@/data/site";
+---
+
+<header class="bar">
+  <div class="wrap">
+    <a href="#top">{site.name}</a>
+    <button id="sys" type="button" title="Another one" aria-label="Show another message" aria-describedby="said"
+      ><span id="said">[A reader has entered the channel.]</span></button
+    >
+    <nav aria-label="Main">
+      <a href="#projects">Projects</a>
+      <a target="_blank" rel="noopener" href={`https://github.com/${site.githubUser}`}>GitHub</a>
+    </nav>
+  </div>
+  <p id="spoken" class="sr-only" role="status"></p>
+</header>

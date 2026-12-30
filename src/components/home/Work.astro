@@ -1,0 +1,29 @@
+---
+import Stack from "@/components/home/Stack.astro";
+import { jobs } from "@/data/home";
+---
+
+<section id="work">
+  <h2>Experience</h2>
+  <div class="face">
+    {
+      jobs.map(({ title, company, dates, points, stack }) => (
+        <article>
+          <div>
+            <h3>{title}</h3>
+            <p>{company}</p>
+            <p class="when">{dates}</p>
+          </div>
+          <div>
+            <ul>
+              {points.map((point) => (
+                <li>{point}</li>
+              ))}
+            </ul>
+            <Stack items={stack} />
+          </div>
+        </article>
+      ))
+    }
+  </div>
+</section>

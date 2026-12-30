@@ -1,0 +1,9 @@
+---
+interface Props {
+  name: "out" | "down";
+}
+
+const paths = { out: "M3 11 11 3M4.5 3H11v6.5", down: "m2 4.5 5 5 5-5" };
+---
+
+<svg viewBox="0 0 14 14" aria-hidden="true"><path d={paths[Astro.props.name]}></path></svg>
