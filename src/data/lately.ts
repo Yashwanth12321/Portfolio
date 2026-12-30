@@ -2,7 +2,7 @@ import type { LatelyItem } from "@/lib/lately";
 
 /** Nicer names and descriptions for repos in the "Lately" list. Keys are repo names. */
 export const repoNotes: Record<string, { name?: string; about?: string }> = {
-  Port: { name: "This portfolio", about: "Moving it from Next.js to Astro." },
+  Portfolio: { name: "This portfolio", about: "Moving it from Next.js to Astro." },
   Shell_Ring: {
     name: "Shell Ring",
     about: "Pong and Snake in the terminal, alone or with friends.",
@@ -20,7 +20,7 @@ export const hiddenRepos: string[] = ["skills-code-with-codespaces"];
 export const savedLately: LatelyItem[] = [
   {
     name: "This portfolio",
-    url: "https://github.com/Yashwanth12321/Port",
+    url: "https://github.com/Yashwanth12321/Portfolio",
     when: "2026-12-30T00:00:00Z",
     about: "Moving it from Next.js to Astro.",
   },
