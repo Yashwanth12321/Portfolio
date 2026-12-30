@@ -4,7 +4,7 @@ A structural refactor of the portfolio. The goal was cleaner code with no visual
 
 ## Original assessment
 
-Stack: Next.js 15 (App Router), React 19, TypeScript (strict), Tailwind CSS 4, shadcn/Radix, Motion, Anime.js, pnpm. There is no data fetching, no global state and no test suite. All pages are static.
+Stack: Next.js 15 (App Router), React 19, TypeScript (strict), Tailwind CSS 4, shadcn/Radix, Motion, Anime.js, pnpm. There is no data fetching and no global state. There was no test suite. All pages are static.
 
 | Area | Finding |
 | --- | --- |
@@ -32,7 +32,10 @@ src/
     icons.tsx          Inline SVG icons
   data/                Site content, with its types
   lib/                 cn()
+tests/                 Playwright smoke tests
 ```
+
+Dependencies point one way: `app` → `components` → `data`. An ESLint rule stops `data/` from importing UI code.
 
 Types stay next to the data they describe. No `hooks/` folder was added, because no stateful logic is used in more than one place.
 
@@ -44,8 +47,11 @@ Types stay next to the data they describe. No `hooks/` folder was added, because
 - **Home wrapper:** the outer `motion.main` is now a plain `<main>`. Its filter value (`blur(10px) y:20`) was invalid CSS, so it never had a visible effect.
 - **Footer:** uses refs and stops its animations on unmount. The two animations with no targets are gone.
 - **DinoGame:** the hint is React state, and the scroll lock is an effect with cleanup.
-- **NavDock:** link data moved to `data/navigation.ts`. One `DockLink` replaces two copies of the markup.
-- **ProjectCard:** the commented-out status badge was removed. `Project.status` is still in the data, but nothing reads it.
+- **NavDock:** link data moved to `data/navigation.ts`, which names icons by key. `NavDock` maps keys to icon components. One `DockLink` replaces two copies of the markup.
+- **ProjectCard:** the commented-out status badge and the unreachable placeholder image were removed.
+- **Content types:** `demo` is optional instead of an empty string. `Project.status` and `Experience.location` were removed because nothing read them. Skills are plain strings.
+- **BackgroundGradient:** its two layers share one gradient and one animation config.
+- **Dead code removed:** the analog clock, starry background, border beam, shine border, the old dino game (source, images and zip) and an unused YouTube icon. All of it is still in git history.
 - **Accessibility:** the experience card chevron is a real button with `aria-expanded`. Empty demo links are no longer rendered.
 
 ## Performance
@@ -62,12 +68,12 @@ The home page did not get smaller, because its animation libraries and game are 
 
 ## Dependencies
 
-No packages were added or removed.
-
 | Change | Why |
 | --- | --- |
 | `next` 15.2.2 → 15.5.31 | Critical unauthenticated remote code execution advisories. 15.2.8, proposed on the Vercel bot branch, still had some open. Same major version. |
 | `eslint-config-next` → 15.5.31 | Keeps it matched to `next`. |
+| Added `@playwright/test` (dev) | The repo had no tests, and nothing installed could drive a browser. Upkeep is one version bump now and then. |
+| Removed `react-clock` | Only the unused clock imported it. |
 | `react-chrome-dino` → `dependencies` | It is imported at runtime. |
 | `@types/animejs` → `devDependencies` | Types only. |
 
@@ -80,10 +86,15 @@ TypeScript, ESLint and the production build pass. The original and refactored bu
 - **Interactions checked:** accordion by mouse and keyboard, dock magnification and tooltip, dino hint, scroll lock and gameplay, flame movement, and internal navigation.
 - **Not covered by the pixel comparison:** the flames, the glowing card borders and the game were hidden in the screenshots because they never hold still. They were compared by eye. The timing of the entrance animations was carried over in code but not measured.
 
+- **Later cleanup** (dead code, types, gradient): identical to the Next.js 15.5.31 build in every screenshot.
+
+### Running the tests
+
+`pnpm test` builds the site and runs the smoke tests. Run `pnpm exec playwright install chromium` once first, or set `CHROMIUM_PATH` to an installed Chromium.
+
 ## Known technical debt
 
-- **Unused code, kept until someone confirms it can go:** `components/AnalogClock.tsx` (the only user of `react-clock`), `components/Dino.tsx` (fully commented out), `magicui/border-beam.tsx`, `magicui/shine-border.tsx`, `design/bg.tsx` and `design/dino-game-main/`.
-- **Unused public files:** `images/`, `dino-game-main.zip`, `github-mark.zip`, `github-mark/__MACOSX/`, `eye.png`, `view.png`, `projects/socialmedia`, `projects/spotifyplaylistdownload.jpg`, and the `file`, `next`, `vercel` and `window` SVGs.
+- **Unused public files:** `github-mark.zip`, `github-mark/__MACOSX/`, `eye.png`, `view.png`, `projects/socialmedia`, `projects/spotifyplaylistdownload.jpg`, and the `file`, `next`, `vercel` and `window` SVGs.
 - **`package-lock.json` is stale.** `npm ci` fails with it. The project uses pnpm.
 - **`/favicon.png` does not exist** but is referenced in the metadata, so it returns 404.
 - **Both project demo links return 404** (Blog and Claims Management).
@@ -98,4 +109,3 @@ These change output or content, so they were left out:
 2. Render the avatar at its displayed size. It is requested at 40px and shown at 80px.
 3. Use one `<h1>` per page.
 4. Respect `prefers-reduced-motion`.
-5. Add a small Playwright smoke test for the routes and the accordion.
