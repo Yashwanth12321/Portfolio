@@ -1,8 +1,8 @@
-export type skill={
+export type Skill = {
     name:string;
 }
 
-export const skills:skill[]=[
+export const skills: Skill[] = [
     {
         name:"React.js"
     },

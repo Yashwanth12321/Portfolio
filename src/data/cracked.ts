@@ -1,10 +1,10 @@
-export type cracked={
+export type CrackedPerson = {
     name:string;
     link:string;
     about:string;
 }
 
-export const cracked:cracked[]=[
+export const crackedPeople: CrackedPerson[] = [
     {
         name:"tscoding",
         link:"https://www.youtube.com/@TsodingDaily",

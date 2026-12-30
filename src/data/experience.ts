@@ -11,7 +11,7 @@ export type Experience = {
 export const experiences: Experience[] = [
     {
         title: "Software Intern",
-        logo: "../../SRF-logo.png",
+        logo: "/SRF-logo.png",
         company: "STF-LTD",
         location: "Chennai",
         startDate: "July 2024",

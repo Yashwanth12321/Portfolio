@@ -1,11 +1,10 @@
-import UnderConstruction from "@/components/pages/UnderConstruction"
+import { UnderConstruction } from "@/components/shared/UnderConstruction";
 
-
-export default function About() {
-    return (
-        <div className="flex flex-col items-center justify-center">
-            <h1>About</h1>
-            <UnderConstruction />
-        </div>
-    )
+export default function AboutPage() {
+  return (
+    <div className="flex flex-col items-center justify-center">
+      <h1>About</h1>
+      <UnderConstruction />
+    </div>
+  );
 }

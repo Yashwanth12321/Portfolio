@@ -1,24 +1,8 @@
-"use client";
+import type { HTMLAttributes } from "react";
 
-import { HomeIcon} from "lucide-react";
-import Link from "next/link";
-import React from "react";
+export type IconProps = HTMLAttributes<SVGElement>;
 
-import { buttonVariants } from "@/components/ui/button";
-import { Separator } from "@/components/ui/separator";
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipProvider,
-  TooltipTrigger,
-} from "@/components/ui/tooltip";
-import { cn } from "@/lib/utils";
-import { Dock, DockIcon } from "./components/magicui/dock";
-
-export type IconProps = React.HTMLAttributes<SVGElement>;
-
-const Icons = {
- 
+export const Icons = {
   x: (props: IconProps) => (
     <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" {...props}>
       <title>X</title>
@@ -50,77 +34,3 @@ const Icons = {
     </svg>
   ),
 };
-
-const DATA = {
-  navbar: [
-    { href: "/", icon: HomeIcon, label: "Home" },
-  ],
-  contact: {
-    social: {
-      GitHub: {
-        name: "GitHub",
-        url: "https://github.com/Yashwanth12321",
-        icon: Icons.github,
-      },
-      X: {
-        name: "X",
-        url: "https://x.com/seneca_codes",
-        icon: Icons.x,
-      },
-    },
-  },
-};
-
-export function Navdock() {
-  return (
-    <div className="flex flex-col items-center justify-center">
-      <TooltipProvider>
-        <Dock direction="middle">
-          {DATA.navbar.map((item) => (
-            <DockIcon key={item.label}>
-              <Tooltip>
-                <TooltipTrigger asChild>
-                  <Link
-                    href={item.href}
-                    aria-label={item.label}
-                    className={cn(
-                      buttonVariants({ variant: "ghost", size: "icon" }),
-                      "size-12 rounded-full",
-                    )}
-                  >
-                    <item.icon className="size-4" />
-                  </Link>
-                </TooltipTrigger>
-                <TooltipContent>
-                  <p>{item.label}</p>
-                </TooltipContent>
-              </Tooltip>
-            </DockIcon>
-          ))}
-          <Separator orientation="vertical" className="h-full" />
-          {Object.entries(DATA.contact.social).map(([name, social]) => (
-            <DockIcon key={name}>
-              <Tooltip>
-                <TooltipTrigger asChild>
-                  <Link
-                    href={social.url}
-                    aria-label={social.name}
-                    className={cn(
-                      buttonVariants({ variant: "ghost", size: "icon" }),
-                      "size-12 rounded-full",
-                    )}
-                  >
-                    <social.icon className="size-4" />
-                  </Link>
-                </TooltipTrigger>
-                <TooltipContent>
-                  <p>{name}</p>
-                </TooltipContent>
-              </Tooltip>
-            </DockIcon>
-          ))}
-        </Dock>
-      </TooltipProvider>
-    </div>
-  );
-}
