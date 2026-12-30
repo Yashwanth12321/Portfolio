@@ -36,11 +36,11 @@ export function ExperienceCard({ experience, isOpen, onToggle }: ExperienceCardP
               <h2 className="font-bold underline hover:no-underline  sm:text-md md:text-lg lg:text-lg ">
                 {company}
               </h2>
-              <h3 className="text-[11px] sm:text-[11px] md:text-lg lg:text-sm text-gray-400">
+              <h3 className="text-[11px] md:text-lg lg:text-sm text-gray-400">
                 {startDate} - {endDate}
               </h3>
             </div>
-            <p className="text-[14px] sm:text-[14px] md:text-lg lg:text-sm text-gray-400">
+            <p className="text-[14px] md:text-lg lg:text-sm text-gray-400">
               {title}
             </p>
           </div>

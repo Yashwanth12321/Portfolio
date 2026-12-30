@@ -25,7 +25,7 @@ export function DinoGame() {
 
   return (
     <div onMouseEnter={() => setIsActive(true)} onMouseLeave={() => setIsActive(false)}>
-      <div className="Info">
+      <div>
         {isActive
           ? "Click outside it or unhover from it to exit"
           : "Click on it or hover over it"}
