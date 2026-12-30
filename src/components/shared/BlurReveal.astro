@@ -1,8 +1,6 @@
 ---
 interface Props {
-  /** Seconds to wait before the reveal starts. */
   delay?: number;
-  /** Length of the reveal in seconds. */
   duration?: number;
 }
 
@@ -18,7 +16,6 @@ const { delay = 0.2, duration = 0.6 } = Astro.props;
     animation: blur-reveal both;
   }
 
-  /* Fade in, then sharpen. The two curves are one ease-out split at the middle keyframe. */
   @keyframes blur-reveal {
     from {
       opacity: 0;

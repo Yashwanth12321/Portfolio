@@ -7,7 +7,6 @@ export default defineConfig({
   fullyParallel: true,
   use: {
     baseURL: url,
-    // Set CHROMIUM_PATH to use an installed browser instead of Playwright's own.
     launchOptions: { executablePath: process.env.CHROMIUM_PATH },
   },
   webServer: { command: "astro preview --port 3100 --ignore-lock", url },

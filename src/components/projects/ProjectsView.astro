@@ -13,7 +13,6 @@ const { title, type } = Astro.props;
 const visibleProjects = projects.filter((project) => project.type === type);
 ---
 
-{/* Page body shared by /projects and /coolstuff. */}
 <main class="max-w-3xl mt-10 mx-auto px-4">
   <BlurReveal>
     <h1

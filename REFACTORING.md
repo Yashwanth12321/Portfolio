@@ -1,5 +1,7 @@
 # Refactoring notes
 
+> This describes the earlier Next.js refactor. The site now runs on Astro: see [MIGRATION.md](MIGRATION.md).
+
 A structural refactor of the portfolio. The goal was cleaner code with no visual change.
 
 ## Original assessment

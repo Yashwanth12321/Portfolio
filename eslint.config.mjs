@@ -12,7 +12,6 @@ export default defineConfig([
     extends: [reactHooks.configs.flat.recommended],
   },
   {
-    // Site content must not depend on the UI that displays it.
     files: ["src/data/**"],
     rules: {
       "no-restricted-imports": [

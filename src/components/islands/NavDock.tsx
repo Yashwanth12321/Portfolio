@@ -48,7 +48,6 @@ export function NavDock() {
   return (
     <div className="flex flex-col items-center justify-center">
       <TooltipProvider>
-        {/* Dock only magnifies DockIcon elements that are its direct children. */}
         <Dock direction="middle">
           {pageLinks.map((link) => (
             <DockIcon key={link.label}>

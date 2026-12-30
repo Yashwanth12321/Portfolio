@@ -6,7 +6,6 @@ import type { Experience } from "@/data/experience";
 
 interface Props {
   experience: Experience;
-  /** Links the toggle button to the details it controls. */
   detailsId: string;
 }
 
@@ -14,7 +13,6 @@ const { experience, detailsId } = Astro.props;
 const { title, company, logo, startDate, endDate, description } = experience;
 ---
 
-{/* ExperienceSection's script opens a card by setting data-open. */}
 <div
   data-experience-card
   class="group/card flex flex-row space-x-2 md:space-x-4 mb-4 mt-4 border border-zinc-800 rounded-md p-3 md:p-6 hover:scale-105 transition-all"
@@ -58,6 +56,7 @@ const { title, company, logo, startDate, endDate, description } = experience;
 
     <div
       id={detailsId}
+      data-details
       aria-hidden="true"
       class="transition-all duration-700 ease-in-out overflow-hidden max-h-0 opacity-0 group-data-open/card:max-h-96 group-data-open/card:opacity-100"
     >

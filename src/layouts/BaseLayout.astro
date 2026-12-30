@@ -9,10 +9,8 @@ import { NavDock } from "@/components/islands/NavDock";
 import { site } from "@/data/site";
 
 interface Props {
-  /** Page name. Leave it out on the home page. */
   title?: string;
   description?: string;
-  /** Keep the page out of search results. */
   noindex?: boolean;
 }
 
@@ -20,7 +18,6 @@ const { title, description = site.description, noindex = false } = Astro.props;
 
 const fullTitle = title ? `${title} | ${site.name}` : `${site.name} | ${site.role}`;
 
-// These need absolute URLs, so they are left out when no site URL is configured.
 const canonical =
   Astro.site && new URL(Astro.url.pathname.replace(/(.)\/$/, "$1"), Astro.site).href;
 const socialImage =
@@ -46,7 +43,7 @@ const socialImage =
     {canonical && <meta property="og:url" content={canonical} />}
     {socialImage && <meta property="og:image" content={socialImage} />}
     <meta name="twitter:card" content="summary" />
-    <meta name="twitter:creator" content="@seneca_codes" />
+    <meta name="twitter:creator" content={`@${site.xHandle}`} />
 
     <Font cssVariable="--font-quantico" preload />
     <slot name="head" />

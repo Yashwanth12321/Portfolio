@@ -1,3 +1,5 @@
+import { site } from "@/data/site";
+
 export type NavIcon = "home" | "github" | "x";
 
 export type NavLink = {
@@ -10,5 +12,5 @@ export const pageLinks: NavLink[] = [{ href: "/", icon: "home", label: "Home" }]
 
 export const socialLinks: NavLink[] = [
   { href: "https://github.com/Yashwanth12321", icon: "github", label: "GitHub" },
-  { href: "https://x.com/seneca_codes", icon: "x", label: "X" },
+  { href: `https://x.com/${site.xHandle}`, icon: "x", label: "X" },
 ];

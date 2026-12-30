@@ -7,7 +7,6 @@ interface Props {
 ---
 
 <div class="relative p-[4px] group">
-  {/* Blurred glow behind the border */}
   <div
     class="glow absolute inset-0 rounded-3xl z-[1] opacity-60 group-hover:opacity-100 blur-xl transition duration-500 will-change-transform"
   >
@@ -29,7 +28,6 @@ interface Props {
     animation: glow-shift 5s ease-out infinite alternate;
   }
 
-  /* Drift right for the first half, then rest. */
   @keyframes glow-shift {
     from {
       background-position: 0 50%;

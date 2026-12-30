@@ -18,14 +18,11 @@ import { experiences } from "@/data/experience";
   const cards = [...document.querySelectorAll<HTMLElement>("[data-experience-card]")];
 
   function setOpen(card: HTMLElement, isOpen: boolean) {
-    const button = card.querySelector("button");
     card.toggleAttribute("data-open", isOpen);
-    button?.setAttribute("aria-expanded", String(isOpen));
-    card.querySelector("[aria-hidden][id]")?.setAttribute("aria-hidden", String(!isOpen));
+    card.querySelector("button")?.setAttribute("aria-expanded", String(isOpen));
+    card.querySelector("[data-details]")?.setAttribute("aria-hidden", String(!isOpen));
   }
 
-  // Listening on the card covers the button too, because its clicks bubble up.
-  // Only one card is open at a time.
   for (const card of cards) {
     card.addEventListener("click", () => {
       const willOpen = !card.hasAttribute("data-open");
