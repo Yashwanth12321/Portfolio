@@ -1,14 +1,14 @@
-import { HomeIcon } from "lucide-react";
+export type NavIcon = "home" | "github" | "x";
 
-import { Icons } from "@/components/icons";
+export type NavLink = {
+  href: string;
+  label: string;
+  icon: NavIcon;
+};
 
-export const pageLinks = [{ href: "/", icon: HomeIcon, label: "Home" }];
+export const pageLinks: NavLink[] = [{ href: "/", icon: "home", label: "Home" }];
 
-export const socialLinks = [
-  {
-    href: "https://github.com/Yashwanth12321",
-    icon: Icons.github,
-    label: "GitHub",
-  },
-  { href: "https://x.com/seneca_codes", icon: Icons.x, label: "X" },
+export const socialLinks: NavLink[] = [
+  { href: "https://github.com/Yashwanth12321", icon: "github", label: "GitHub" },
+  { href: "https://x.com/seneca_codes", icon: "x", label: "X" },
 ];

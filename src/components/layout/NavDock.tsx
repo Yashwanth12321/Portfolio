@@ -1,8 +1,10 @@
 "use client";
 
+import { HomeIcon } from "lucide-react";
 import Link from "next/link";
 import type { ComponentType } from "react";
 
+import { Icons } from "@/components/icons";
 import { Dock, DockIcon } from "@/components/magicui/dock";
 import { buttonVariants } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
@@ -12,16 +14,18 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
-import { pageLinks, socialLinks } from "@/data/navigation";
+import { pageLinks, socialLinks, type NavIcon, type NavLink } from "@/data/navigation";
 import { cn } from "@/lib/utils";
 
-interface DockLinkProps {
-  href: string;
-  label: string;
-  icon: ComponentType<{ className?: string }>;
-}
+const navIcons: Record<NavIcon, ComponentType<{ className?: string }>> = {
+  home: HomeIcon,
+  github: Icons.github,
+  x: Icons.x,
+};
 
-function DockLink({ href, label, icon: Icon }: DockLinkProps) {
+function DockLink({ href, label, icon }: NavLink) {
+  const Icon = navIcons[icon];
+
   return (
     <Tooltip>
       <TooltipTrigger asChild>

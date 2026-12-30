@@ -11,6 +11,16 @@ const compat = new FlatCompat({
 
 const eslintConfig = [
   ...compat.extends("next/core-web-vitals", "next/typescript"),
+  {
+    // Site content must not depend on the UI that displays it.
+    files: ["src/data/**"],
+    rules: {
+      "no-restricted-imports": [
+        "error",
+        { patterns: ["@/components/*", "@/app/*", "../components/*", "../app/*"] },
+      ],
+    },
+  },
 ];
 
 export default eslintConfig;
