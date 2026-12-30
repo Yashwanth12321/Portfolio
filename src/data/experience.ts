@@ -1,7 +1,11 @@
+import type { ImageMetadata } from "astro";
+
+import srfLogo from "@/assets/SRF-logo.png";
+
 export type Experience = {
     title: string;
     company: string;
-    logo: string;
+    logo: ImageMetadata;
     startDate: string;
     endDate: string;
     description: string[];
@@ -10,7 +14,7 @@ export type Experience = {
 export const experiences: Experience[] = [
     {
         title: "Software Intern",
-        logo: "/SRF-logo.png",
+        logo: srfLogo,
         company: "STF-LTD",
         startDate: "July 2024",
         endDate: "August 2024",

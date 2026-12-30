@@ -1,0 +1,60 @@
+---
+import { Image } from "astro:assets";
+
+import eyeIcon from "@/assets/icons8-eye-64.png";
+import githubIcon from "@/assets/github-mark-white.svg";
+import Badge from "@/components/shared/Badge.astro";
+import type { Project } from "@/data/projects";
+
+interface Props {
+  project: Project;
+}
+
+const { image, title, description, skills, links } = Astro.props.project;
+
+const iconLinks = [
+  { href: links.github, icon: githubIcon, alt: `${title} on GitHub` },
+  ...(links.demo ? [{ href: links.demo, icon: eyeIcon, alt: `${title} live demo` }] : []),
+];
+---
+
+<article
+  class="flex flex-col justify-between space-y-4 border border-zinc-800 rounded-md p-6 hover:scale-105 transition-all h-full"
+>
+  <div class="w-[300px] h-[200px] overflow-hidden rounded-md">
+    <Image
+      src={image}
+      alt={title}
+      width={384}
+      densities={[1, 1.67]}
+      quality={75}
+      class="object-cover w-full h-full"
+    />
+  </div>
+
+  <h2 class="text-lg">{title}</h2>
+  <p class="text-sm">{description}</p>
+
+  <div class="flex flex-wrap gap-2">
+    {
+      skills.map((skill) => (
+        <Badge class="text-primary-foreground text-sm bg-zinc-800">{skill}</Badge>
+      ))
+    }
+  </div>
+
+  <div class="flex flex-row space-x-4">
+    {
+      iconLinks.map(({ href, icon, alt }) => (
+        <a
+          href={href}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-blue-500 hover:scale-105 transition-all"
+        >
+          <img src={icon.src} width={20} height={20} alt={alt} loading="lazy" decoding="async" />
+        </a>
+      ))
+    }
+  </div>
+</article>

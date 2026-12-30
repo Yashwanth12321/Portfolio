@@ -1,0 +1,79 @@
+---
+import Hero from "@/components/home/Hero.astro";
+import ExperienceSection from "@/components/home/ExperienceSection.astro";
+import HomeNav from "@/components/home/HomeNav.astro";
+import SkillsSection from "@/components/home/SkillsSection.astro";
+import WorkLinks from "@/components/home/WorkLinks.astro";
+import { DinoGame } from "@/components/islands/DinoGame";
+import Footer from "@/components/layout/Footer.astro";
+import BlurReveal from "@/components/shared/BlurReveal.astro";
+import GradientDivider from "@/components/shared/GradientDivider.astro";
+import { socialLinks } from "@/data/navigation";
+import { site } from "@/data/site";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+
+const person = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: site.name,
+  jobTitle: site.role,
+  url: Astro.site?.href,
+  sameAs: socialLinks.map(({ href }) => href),
+};
+---
+
+<BaseLayout>
+  <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(person)} />
+
+  <main>
+    <div class="max-w-3xl mt-10 mx-auto px-4">
+      <div class="flex items-center justify-between">
+        <BlurReveal>
+          <HomeNav />
+        </BlurReveal>
+      </div>
+
+      <BlurReveal>
+        <Hero />
+        <br />
+        <GradientDivider />
+        <br />
+      </BlurReveal>
+
+      <BlurReveal delay={0.4} duration={0.3}>
+        <ExperienceSection />
+        <br />
+        <GradientDivider />
+        <br />
+      </BlurReveal>
+
+      <BlurReveal delay={0.5} duration={0.2}>
+        <SkillsSection />
+      </BlurReveal>
+
+      <BlurReveal delay={0.7} duration={0.3}>
+        <br />
+        <GradientDivider />
+        <br />
+        <WorkLinks />
+        <br />
+        <GradientDivider />
+        <br />
+      </BlurReveal>
+
+      <BlurReveal delay={1.1} duration={0.3}>
+        <DinoGame client:visible={{ rootMargin: "200px" }} />
+      </BlurReveal>
+      <br />
+    </div>
+
+    <BlurReveal delay={1.4} duration={0.3}>
+      <br />
+      <GradientDivider />
+      <br />
+      <br />
+      <br />
+      <Footer />
+    </BlurReveal>
+  </main>
+</BaseLayout>

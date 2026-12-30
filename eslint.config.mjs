@@ -1,26 +1,29 @@
-import { dirname } from "path";
-import { fileURLToPath } from "url";
-import { FlatCompat } from "@eslint/eslintrc";
+import astro from "eslint-plugin-astro";
+import reactHooks from "eslint-plugin-react-hooks";
+import { defineConfig, globalIgnores } from "eslint/config";
+import tseslint from "typescript-eslint";
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = dirname(__filename);
-
-const compat = new FlatCompat({
-  baseDirectory: __dirname,
-});
-
-const eslintConfig = [
-  ...compat.extends("next/core-web-vitals", "next/typescript"),
+export default defineConfig([
+  globalIgnores(["dist/", ".astro/", "test-results/", "playwright-report/"]),
+  tseslint.configs.recommended,
+  astro.configs.recommended,
+  {
+    files: ["**/*.tsx"],
+    extends: [reactHooks.configs.flat.recommended],
+  },
   {
     // Site content must not depend on the UI that displays it.
     files: ["src/data/**"],
     rules: {
       "no-restricted-imports": [
         "error",
-        { patterns: ["@/components/*", "@/app/*", "../components/*", "../app/*"] },
+        {
+          patterns: ["components", "layouts", "pages"].flatMap((dir) => [
+            `@/${dir}/*`,
+            `../${dir}/*`,
+          ]),
+        },
       ],
     },
   },
-];
-
-export default eslintConfig;
+]);

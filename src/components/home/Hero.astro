@@ -1,0 +1,35 @@
+---
+import { Image } from "astro:assets";
+
+import avatar from "@/assets/seneca.png";
+import { site } from "@/data/site";
+---
+
+<div class="flex flex-col items-center justify-center pt-10">
+  <div>
+    <Image
+      class="rounded-full w-20"
+      src={avatar}
+      alt="Bust of Seneca"
+      width={48}
+      densities={[1, 2]}
+      quality={75}
+      loading="eager"
+    />
+  </div>
+  <div class="flex flex-col items-center">
+    <h1 class="text-3xl">{site.name}</h1>
+    <p class="text-xl">{site.role}</p>
+
+    <div class="flex items-center space-x-4 mt-4">
+      <div class="text-xl sm:text-2xl md:text-3xl font-bold flex items-center flex-[1]">
+        <p>I like</p>
+      </div>
+      <div class="flex flex-col gap-2 flex-[5] sm:text-sm md:text-lg lg:text-lg text-gray-400">
+        <p>Building stuff that is useful or fun</p>
+        <p>Exploring web dev, AI/ML, security, game dev, and more</p>
+        <p>Reading books</p>
+      </div>
+    </div>
+  </div>
+</div>

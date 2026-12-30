@@ -1,0 +1,16 @@
+---
+const links = [
+  { href: "/", label: "Home" },
+  { href: "/learnings", label: "Learnings" },
+];
+---
+
+<nav aria-label="Main" class="flex items-center space-x-4">
+  {
+    links.map(({ href, label }) => (
+      <a href={href} class="text-lg hover:underline hover:text-blue-500 transition-all">
+        {label}
+      </a>
+    ))
+  }
+</nav>

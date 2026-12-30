@@ -1,0 +1,35 @@
+---
+import ExperienceCard from "@/components/home/ExperienceCard.astro";
+import { experiences } from "@/data/experience";
+---
+
+<section class="flex flex-col items-center">
+  <h2 class="text-3xl font-bold">Work experience</h2>
+  <div class="w-full">
+    {
+      experiences.map((experience, index) => (
+        <ExperienceCard experience={experience} detailsId={`experience-${index}`} />
+      ))
+    }
+  </div>
+</section>
+
+<script>
+  const cards = [...document.querySelectorAll<HTMLElement>("[data-experience-card]")];
+
+  function setOpen(card: HTMLElement, isOpen: boolean) {
+    const button = card.querySelector("button");
+    card.toggleAttribute("data-open", isOpen);
+    button?.setAttribute("aria-expanded", String(isOpen));
+    card.querySelector("[aria-hidden][id]")?.setAttribute("aria-hidden", String(!isOpen));
+  }
+
+  // Listening on the card covers the button too, because its clicks bubble up.
+  // Only one card is open at a time.
+  for (const card of cards) {
+    card.addEventListener("click", () => {
+      const willOpen = !card.hasAttribute("data-open");
+      cards.forEach((other) => setOpen(other, other === card && willOpen));
+    });
+  }
+</script>

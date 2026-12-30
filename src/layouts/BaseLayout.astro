@@ -1,0 +1,61 @@
+---
+import Analytics from "@vercel/analytics/astro";
+import { Font, getImage } from "astro:assets";
+
+import "@/styles/global.css";
+
+import avatar from "@/assets/seneca.png";
+import { NavDock } from "@/components/islands/NavDock";
+import { site } from "@/data/site";
+
+interface Props {
+  /** Page name. Leave it out on the home page. */
+  title?: string;
+  description?: string;
+  /** Keep the page out of search results. */
+  noindex?: boolean;
+}
+
+const { title, description = site.description, noindex = false } = Astro.props;
+
+const fullTitle = title ? `${title} | ${site.name}` : `${site.name} | ${site.role}`;
+
+// These need absolute URLs, so they are left out when no site URL is configured.
+const canonical =
+  Astro.site && new URL(Astro.url.pathname.replace(/(.)\/$/, "$1"), Astro.site).href;
+const socialImage =
+  Astro.site &&
+  new URL((await getImage({ src: avatar, format: "png" })).src, Astro.site).href;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="icon" href="/favicon.ico" sizes="50x50" />
+    {canonical && !noindex && <link rel="canonical" href={canonical} />}
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    {canonical && <meta property="og:url" content={canonical} />}
+    {socialImage && <meta property="og:image" content={socialImage} />}
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:creator" content="@seneca_codes" />
+
+    <Font cssVariable="--font-quantico" preload />
+    <slot name="head" />
+  </head>
+  <body class="antialiased">
+    <div class="fixed bottom-10 left-0 w-full z-50">
+      <NavDock client:idle />
+    </div>
+    <slot />
+    <Analytics />
+  </body>
+</html>

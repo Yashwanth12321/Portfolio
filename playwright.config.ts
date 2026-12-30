@@ -10,5 +10,5 @@ export default defineConfig({
     // Set CHROMIUM_PATH to use an installed browser instead of Playwright's own.
     launchOptions: { executablePath: process.env.CHROMIUM_PATH },
   },
-  webServer: { command: "next start -p 3100", url },
+  webServer: { command: "astro preview --port 3100 --ignore-lock", url },
 });

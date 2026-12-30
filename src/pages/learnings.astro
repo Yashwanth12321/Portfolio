@@ -1,0 +1,28 @@
+---
+import GradientDivider from "@/components/shared/GradientDivider.astro";
+import { crackedPeople } from "@/data/cracked";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+---
+
+<BaseLayout title="Learnings" description="Smart people Yashwanth Napa follows and learns from.">
+  <main class="max-w-3xl mt-10 mx-auto px-4 text-center">
+    <h1 class="text-3xl font-bold">Smart People i follow</h1>
+    <br />
+    <GradientDivider />
+    <br />
+    <div class="flex flex-col text-left">
+      {
+        crackedPeople.map(({ name, link, about }) => (
+          <div>
+            <h2 class="text-lg font-bold text-green-500">{name}</h2>
+            <a class="hover:underline hover:text-blue-500" href={link}>
+              {link}
+            </a>
+            <p>{about}</p>
+            <br />
+          </div>
+        ))
+      }
+    </div>
+  </main>
+</BaseLayout>

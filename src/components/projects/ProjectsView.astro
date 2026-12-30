@@ -1,0 +1,56 @@
+---
+import ProjectCard from "@/components/projects/ProjectCard.astro";
+import BlurReveal from "@/components/shared/BlurReveal.astro";
+import GradientDivider from "@/components/shared/GradientDivider.astro";
+import { projects, type Project } from "@/data/projects";
+
+interface Props {
+  title: string;
+  type: Project["type"];
+}
+
+const { title, type } = Astro.props;
+const visibleProjects = projects.filter((project) => project.type === type);
+---
+
+{/* Page body shared by /projects and /coolstuff. */}
+<main class="max-w-3xl mt-10 mx-auto px-4">
+  <BlurReveal>
+    <h1
+      class="text-2xl text-center font-bold sm:text-3xl md:text-4xl lg:text-5xl underline hover:no-underline pb-4"
+    >
+      {title}
+    </h1>
+    <br />
+    <GradientDivider />
+    <br />
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4 mt-4">
+      {
+        visibleProjects.map((project, index) => (
+          <div class="card-reveal" style={{ animationDelay: `${index * 0.2}s` }}>
+            <ProjectCard project={project} />
+          </div>
+        ))
+      }
+    </div>
+  </BlurReveal>
+</main>
+
+<style>
+  .card-reveal {
+    animation: card-reveal 0.5s ease-out both;
+  }
+
+  @keyframes card-reveal {
+    from {
+      opacity: 0;
+      filter: blur(10px);
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      filter: blur(0px);
+      transform: none;
+    }
+  }
+</style>
