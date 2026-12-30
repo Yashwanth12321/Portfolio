@@ -1,6 +1,6 @@
-import claimsPoster from "@/assets/recordings/claims.jpg";
+import claimsPoster from "@/assets/recordings/claims.webp";
 import claimsVideo from "@/assets/recordings/claims.mp4";
-import mapPoster from "@/assets/recordings/map.jpg";
+import mapPoster from "@/assets/recordings/map.webp";
 import mapVideo from "@/assets/recordings/map.mp4";
 
 type Recording = { src: string; poster: string; label: string };
@@ -22,6 +22,7 @@ export type SmallProject = {
   summary: string;
   points: string[];
   stack: string;
+  /** Left out when the code is not public. */
   repo?: string;
 };
 

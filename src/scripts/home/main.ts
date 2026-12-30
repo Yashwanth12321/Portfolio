@@ -79,6 +79,7 @@ addEventListener(
   () => {
     pace();
     projects.visit();
+    sky.scrolled();
   },
   { passive: true },
 );

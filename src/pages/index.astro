@@ -23,11 +23,14 @@ const person = {
 <BaseLayout dock={false}>
   <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(person)} />
 
+  <a class="skip" href="#main">Skip to content</a>
+  <noscript><style is:inline>.hold { display: none !important; }</style></noscript>
+
   <canvas id="stream" aria-hidden="true"></canvas>
   <canvas id="events" aria-hidden="true"></canvas>
 
   <TopBar />
-  <main class="wrap">
+  <main id="main" class="wrap" tabindex="-1">
     <Intro />
     <Projects />
     <Work />

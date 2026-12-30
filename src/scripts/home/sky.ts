@@ -59,6 +59,11 @@ export class Sky {
     }, CHART_LASTS);
   }
 
+  /** With no margin to sit in, the constellation belongs to the top of the page only. */
+  scrolled() {
+    if (this.chart && !this.chart.inMargin) this.redraw();
+  }
+
   resize() {
     this.field = paintStarField(this.stream);
     if (this.chart) this.showChart(this.chart.name);
@@ -247,7 +252,8 @@ export class Sky {
     const { stars, lines } = constellations[chart.name];
     const shown = reducedMotion.matches ? 1 : Math.min(1, (now - chart.startedAt) / 3000);
     const left = chart.endedAt ? Math.max(0, 1 - (now - chart.endedAt) / 2500) : 1;
-    const alpha = shown * left * (chart.inMargin ? 0.62 : 0.4);
+    const atTop = Math.max(0, 1 - scrollY / 160);
+    const alpha = shown * left * (chart.inMargin ? 0.62 : 0.4 * atTop);
     const place = (index: number) => [
       chart.x + stars[index][0] * chart.size,
       chart.y + stars[index][1] * chart.size,

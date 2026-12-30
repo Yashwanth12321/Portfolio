@@ -34,12 +34,12 @@ function row({ name, url, when, about }: LatelyItem) {
   return item;
 }
 
-/** Swaps the list from build time for a fresh one. If GitHub is down, the old one stays. */
+/**
+ * Swaps the list from build time for a fresh one. If GitHub is down, the old one stays, with
+ * months instead of "2 hours ago": it cannot know what has happened since.
+ */
 export async function refreshLately() {
   const list = find("#lately ul");
-  list.querySelectorAll("time").forEach((time) => {
-    time.textContent = timeAgo(time.dateTime);
-  });
 
   try {
     const response = await fetch("/api/lately.json");

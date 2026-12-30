@@ -28,7 +28,7 @@ import { featuredProjects, smallProjects } from "@/data/home";
                 <p>{point}</p>
               ))}
               <Stack items={stack} />
-              {repo && <SourceLink repo={repo} name={name} />}
+              {repo ? <SourceLink repo={repo} name={name} /> : <p class="closed">(closed source)</p>}
             </div>
           </details>
         ))

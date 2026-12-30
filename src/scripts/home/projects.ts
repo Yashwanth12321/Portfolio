@@ -59,6 +59,10 @@ export function watchProjects(line: SystemLine) {
     terminal
       .querySelectorAll<HTMLElement>(":scope > p, dl > *")
       .forEach((element, index) => element.style.setProperty("--i", String(index)));
+    // Blank until it is on screen. Not for one that is there already: that would be a flicker.
+    if (!reducedMotion.matches && terminal.getBoundingClientRect().top > innerHeight) {
+      terminal.classList.add("wait");
+    }
   }
 
   function arrive() {
@@ -85,8 +89,8 @@ export function watchProjects(line: SystemLine) {
 
   function enter(card: HTMLElement) {
     inView.add(card);
+    card.querySelector(".term.wait")?.classList.replace("wait", "play");
     if (reducedMotion.matches) return;
-    card.querySelector(".term")?.classList.add("play");
     const video = card.querySelector("video");
     // A browser may refuse to autoplay; the poster and the Play button remain.
     if (video && !pausedByReader.has(video)) video.play().catch(() => {});
