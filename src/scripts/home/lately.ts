@@ -1,4 +1,4 @@
-import { isQuiet, timeAgo, type LatelyItem } from "@/lib/lately";
+import { isRecent, timeAgo, type LatelyItem } from "@/lib/lately";
 
 import { find } from "./utils";
 
@@ -44,10 +44,11 @@ export async function refreshLately() {
   try {
     const response = await fetch("/api/lately.json");
     if (!response.ok) return;
-    const items: LatelyItem[] = await response.json();
-    if (items.length) list.replaceChildren(...items.map(row));
-    // Only said when GitHub has answered: a saved list is old, but that proves nothing.
-    find("#quiet").hidden = !isQuiet(items);
+    // Vercel may hand out an answer that is a day old, so check the dates again.
+    const items = ((await response.json()) as LatelyItem[]).filter(({ when }) => isRecent(when));
+    list.replaceChildren(...items.map(row));
+    list.hidden = !items.length;
+    find("#quiet").hidden = items.length > 0;
   } catch {
     // Offline: the list from build time is still there.
   }

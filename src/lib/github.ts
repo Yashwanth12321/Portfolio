@@ -1,4 +1,4 @@
-import type { LatelyItem } from "@/lib/lately";
+import { isRecent, type LatelyItem } from "@/lib/lately";
 
 type Repo = {
   name: string;
@@ -24,6 +24,7 @@ type Options = {
   hidden?: string[];
   count?: number;
   fetcher?: typeof fetch;
+  now?: number;
 };
 
 const API = "https://api.github.com";
@@ -40,7 +41,7 @@ function readable(message: string): string | undefined {
   return line[0].toUpperCase() + line.slice(1);
 }
 
-/** The projects this user worked on last, newest first. */
+/** The projects this user worked on in the last 30 days, newest first. Often fewer than `count`. */
 export async function fetchLately({
   user,
   token,
@@ -48,6 +49,7 @@ export async function fetchLately({
   hidden = [],
   count = 3,
   fetcher = fetch,
+  now = Date.now(),
 }: Options): Promise<LatelyItem[]> {
   const get = async <T>(path: string): Promise<T> => {
     const response = await fetcher(`${API}${path}`, {
@@ -73,6 +75,7 @@ export async function fetchLately({
     .filter(
       (repo) =>
         repo.pushed_at &&
+        isRecent(repo.pushed_at, now) &&
         repo.owner.login.toLowerCase() === user.toLowerCase() &&
         !hidden.includes(repo.name),
     )

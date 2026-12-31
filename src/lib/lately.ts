@@ -17,10 +17,10 @@ export function timeAgo(iso: string, now = Date.now()): string {
   if (hours < 1) return "just now";
   if (hours < 24) return hours === 1 ? "1 hour ago" : `${hours} hours ago`;
   if (hours < 48) return "yesterday";
-  if (hours < 24 * 14) return `${Math.floor(hours / 24)} days ago`;
+  if (hours <= 24 * QUIET_DAYS) return `${Math.floor(hours / 24)} days ago`;
   return monthOf(iso);
 }
 
-/** True when nothing in the list, public or private, is newer than QUIET_DAYS. */
-export const isQuiet = (items: LatelyItem[], now = Date.now()) =>
-  items.every(({ when }) => now - Date.parse(when) > QUIET_DAYS * 24 * HOUR);
+/** "Lately" only shows projects pushed to in the last QUIET_DAYS days. */
+export const isRecent = (iso: string, now = Date.now()) =>
+  now - Date.parse(iso) <= QUIET_DAYS * 24 * HOUR;

@@ -334,7 +334,7 @@ h2 {
 #lately #quiet {
   margin-top: 8px;
 }
-#lately ul {
+#lately ul:not([hidden]) {
   margin-top: 12px;
   display: grid;
   gap: 14px;

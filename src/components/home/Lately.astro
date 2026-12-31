@@ -13,8 +13,8 @@ const items = await loadLately().catch((error) => {
 
 <div id="lately">
   <h2>Lately</h2>
-  <p id="quiet" hidden>No activity in the last {QUIET_DAYS} days.</p>
-  <ul>
+  <p id="quiet" hidden={items.length > 0}>No activity in the last {QUIET_DAYS} days.</p>
+  <ul hidden={!items.length}>
     {
       items.map(({ name, url, when, about }) => (
         <li>

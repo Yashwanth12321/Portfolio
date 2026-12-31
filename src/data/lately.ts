@@ -24,16 +24,4 @@ export const savedLately: LatelyItem[] = [
     when: "2026-12-30T00:00:00Z",
     about: "Moving it from Next.js to Astro.",
   },
-  {
-    name: "Shell Ring",
-    url: "https://github.com/Yashwanth12321/Shell_Ring",
-    when: "2026-04-06T17:15:51Z",
-    about: "Pong and Snake in the terminal, alone or with friends.",
-  },
-  {
-    name: "LNReader",
-    url: "https://github.com/Yashwanth12321/lnreader",
-    when: "2026-03-22T19:06:48Z",
-    about: "Adding text-to-speech to a light novel reader for Android, in my own fork.",
-  },
 ];
