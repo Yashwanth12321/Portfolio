@@ -1,10 +1,10 @@
 /* The home page: one starry sky, one grid, one surface. */
 :root {
   --night: #040608;
-  --surface: #0b1115;
-  --line: #243036;
-  --edge: #43545d;
-  --band: #18242b;
+  --surface: #0e161b;
+  --line: #223037;
+  --edge: #32424b;
+  --band: #172329;
   --bone: #eceee7;
   --dim: #a9b2b3;
   --faint: #7f8b8e; /* labels only, on a card */
@@ -12,18 +12,18 @@
   --ease: cubic-bezier(0.2, 0.75, 0.2, 1);
   /* one gap between the two columns of the page, and one between its sections */
   --gutter: 24px;
-  --between: clamp(52px, 5.5vw, 76px);
-  --pad: clamp(18px, 2.2vw, 26px);
+  --between: clamp(32px, 3vw, 40px); /* above and below the line that divides them */
+  --pad: clamp(16px, 1.7vw, 20px);
   --n: 7px;
   /* the type scale, in rem so that it follows the reader's own text size */
-  --name: clamp(2.125rem, 3.5vw, 3rem);
-  --section: clamp(1.75rem, 2.7vw, 2.25rem);
-  --title: 1.25rem; /* a project or a job */
-  --lead: 1.3125rem; /* the role, and "Lately" */
-  --text: 1.125rem; /* the bio, and the first line about anything */
-  --small: 1rem; /* details, stacks, links and buttons */
-  --tiny: 0.875rem; /* dates, terminals and the system line */
-  --bar: 62px;
+  --name: 2rem;
+  --section: 1.25rem;
+  --title: 1rem; /* a project or a job */
+  --lead: 1rem; /* "Lately" */
+  --text: 0.9375rem; /* the bio, and the first line about anything */
+  --small: 0.8125rem; /* details, stacks, links and buttons */
+  --tiny: 0.75rem; /* dates, terminals and the system line */
+  --bar: 52px;
 }
 * {
   box-sizing: border-box;
@@ -36,7 +36,7 @@
 }
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: calc(var(--bar) + 26px);
+  scroll-padding-top: var(--bar);
   scrollbar-color: var(--line) var(--night);
   -webkit-text-size-adjust: 100%;
 }
@@ -106,6 +106,14 @@ summary:active {
 #stream {
   z-index: -2;
   opacity: var(--lit, 0.76);
+  /* calm behind the words, full strength in the margins */
+  mask-image: linear-gradient(
+    90deg,
+    #000,
+    rgb(0 0 0 / 0.42) max(0px, 50vw - 470px),
+    rgb(0 0 0 / 0.42) min(100%, 50vw + 470px),
+    #000
+  );
   transition: opacity 2s;
 }
 #events {
@@ -228,8 +236,10 @@ header {
   z-index: 5;
   border-bottom: 1px solid var(--edge);
 }
+footer.bar .wrap {
+  grid-template-columns: 1fr auto;
+}
 footer p {
-  text-align: center;
   color: var(--dim);
 }
 #sys {
@@ -267,16 +277,14 @@ footer p {
   }
 }
 
+/* a thin line between one section and the next */
+section + section {
+  padding-block: var(--between);
+  border-top: 1px solid var(--edge);
+}
 #top {
   align-items: start;
-  padding-block: 48px var(--between);
-}
-#top img {
-  display: block;
-  width: 88px;
-  height: 88px;
-  border-radius: 50%;
-  margin-bottom: 20px;
+  padding-block: 40px var(--between);
 }
 h1 {
   font-size: var(--name);
@@ -286,18 +294,14 @@ h2 {
   font-size: var(--section);
   line-height: 1.15;
 }
-.role {
-  font-size: var(--lead);
-  margin-top: 10px;
-}
 .like {
   font-size: var(--text);
   color: var(--dim);
-  margin-top: 20px;
-  max-width: 27em;
+  margin-top: 14px;
+  max-width: 30em;
 }
 .like + .like {
-  margin-top: 12px;
+  margin-top: 10px;
 }
 /* a soft shade that travels with the words, so the bright dust never sits right behind them */
 #top > div {
@@ -320,16 +324,20 @@ h2 {
 }
 #lately a {
   justify-self: start;
-  margin-block: -9px;
-  padding-block: 9px;
+  margin-block: -11px;
+  padding-block: 11px;
 }
-/* its heading sits level with the role, under the portrait and the name */
+/* its heading sits level with the first line of the intro, under the name */
 #lately {
-  margin-top: calc(118px + 1.06 * var(--name) + 0.175 * var(--lead));
+  margin-top: calc(16px + 1.06 * var(--name));
 }
 #lately h2 {
   font-size: var(--lead);
   color: var(--gold);
+}
+#lately h2 span {
+  font-size: var(--tiny);
+  color: var(--dim);
 }
 #lately #quiet {
   margin-top: 8px;
@@ -396,9 +404,9 @@ h2 {
   align-items: center;
   justify-content: space-between;
   gap: 4px 20px;
-  min-height: 52px;
+  min-height: 44px;
   margin: 1px calc(1px - var(--pad)) 0;
-  padding: 6px calc(var(--pad) - 1px);
+  padding: 0 calc(var(--pad) - 1px);
   background: var(--band);
   border-bottom: 1px solid var(--edge);
   clip-path: polygon(
@@ -418,7 +426,7 @@ h2 {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--gutter);
-  margin-top: 22px;
+  margin-top: 16px;
 }
 .card {
   grid-row: span 5;
@@ -434,6 +442,7 @@ h2 {
   display: block;
   width: 100%;
   aspect-ratio: 1120/700;
+  filter: brightness(0.88); /* white screens glare on a page this dark */
   object-fit: cover;
 }
 .card h3 {
@@ -441,7 +450,7 @@ h2 {
   line-height: 1.18;
 }
 .words {
-  padding: 20px 0 22px;
+  padding: 16px 0 18px;
 }
 .gist {
   font-size: var(--text);
@@ -449,9 +458,9 @@ h2 {
   text-wrap: balance;
 }
 .words ul {
-  margin-top: 14px;
+  margin-top: 10px;
   display: grid;
-  gap: 9px;
+  gap: 6px;
   color: var(--dim);
   line-height: 1.45;
 }
@@ -459,7 +468,7 @@ h2 {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
   gap: 0 18px;
-  padding-top: 16px;
+  padding-top: 13px;
   border-top: 1px solid var(--line);
   line-height: 1.45;
 }
@@ -472,12 +481,20 @@ h2 {
 }
 .foot {
   display: flex;
-  margin-top: 12px;
+  margin-top: 8px;
 }
 .github {
-  margin-top: 22px;
+  margin-top: 14px;
 }
 .foot a:not(:hover, :active) {
+  color: var(--gold);
+}
+/* one gold button on the page; on the others only the arrow is gold */
+.card .foot a:not(:hover, :active),
+#more .foot a:not(:hover, :active) {
+  color: var(--bone);
+}
+.foot a:not(:hover, :active) svg {
   color: var(--gold);
 }
 .foot a {
@@ -548,7 +565,7 @@ h3,
   color: var(--dim);
 }
 .term .say {
-  font-size: clamp(1.5rem, 2.3vw, 1.9375rem);
+  font-size: 1.375rem;
   line-height: 1.25;
 }
 .term .ja {
@@ -604,8 +621,8 @@ details[open] > summary > svg {
   border-top: 1px solid var(--line);
 }
 #more summary {
-  min-height: 58px;
-  padding: 12px var(--pad);
+  min-height: 46px;
+  padding: 8px var(--pad);
 }
 /* inside the row: the drop-down cuts off anything drawn around it */
 #more summary:focus-visible {
@@ -655,11 +672,8 @@ details[open] > summary > svg {
   }
 }
 
-#work {
-  padding-block: var(--between);
-}
 #work .face {
-  margin-top: 22px;
+  margin-top: 16px;
   padding: 0 var(--pad);
 }
 /* the gap puts the second column under the text of the right-hand card */
@@ -674,7 +688,7 @@ details[open] > summary > svg {
   border-top: 1px solid var(--line);
 }
 #work h3 {
-  margin-bottom: 6px;
+  margin-bottom: 4px;
   font-size: var(--title);
   line-height: 1.18;
 }
@@ -683,13 +697,14 @@ details[open] > summary > svg {
 }
 #work ul {
   display: grid;
-  gap: 8px;
+  gap: 6px;
 }
 #work li {
+  color: var(--dim);
   line-height: 1.5;
 }
 #work .stack {
-  margin-top: 14px;
+  margin-top: 10px;
   padding-top: 0;
   border: 0;
 }
@@ -729,7 +744,7 @@ details[open] > summary > svg {
 }
 @media (max-width: 699px) {
   :root {
-    --bar: 96px;
+    --bar: 90px;
   }
   #cards,
   #work article {
@@ -737,7 +752,7 @@ details[open] > summary > svg {
   }
   header.bar .wrap {
     grid-template-columns: 1fr auto;
-    grid-template-rows: 50px minmax(46px, auto);
+    grid-template-rows: 46px minmax(44px, auto);
   }
   #sys {
     grid-row: 2;
@@ -746,14 +761,7 @@ details[open] > summary > svg {
     text-align: left;
   }
   footer.bar .wrap {
-    min-height: 62px;
-    grid-template-columns: 1fr auto;
-  }
-  footer .wrap > a {
-    display: none;
-  }
-  footer p {
-    text-align: left;
+    min-height: 52px;
   }
 }
 @media (max-height: 500px) {

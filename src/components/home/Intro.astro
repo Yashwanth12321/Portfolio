@@ -1,5 +1,4 @@
 ---
-import bust from "@/assets/bust.webp";
 import GitHubLink from "@/components/home/GitHubLink.astro";
 import Lately from "@/components/home/Lately.astro";
 import { site } from "@/data/site";
@@ -8,11 +7,9 @@ import { yearsSince } from "@/lib/experience";
 
 <section id="top" class="row">
   <div>
-    <img src={bust.src} alt="Marble bust, dimly lit" width="88" height="88" />
     <h1>{site.name}</h1>
-    <p class="role">{site.role}</p>
     <p class="like">
-      I'm a computer science graduate with <span id="years" data-since={site.experienceSince}
+      I'm a software engineer with <span id="years" data-since={site.experienceSince}
         >{yearsSince(site.experienceSince)}</span
       > years of experience. I like building systems that connect software, AI and infrastructure.
     </p>

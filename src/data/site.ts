@@ -1,7 +1,7 @@
 export const site = {
   name: "Yashwanth Napa",
   role: "Software Engineer",
-  xHandle: "seneca_codes",
+  xHandle: "wayfarer_bug",
   githubUser: "Yashwanth12321",
   /**
    * The years of experience on the home page count from here. Full-time work began in August 2025;

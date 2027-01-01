@@ -31,7 +31,6 @@ const line: SystemLine = new SystemLine([
     return `You have been here for ${seconds} seconds.`;
   },
   "Sunlight is about eight minutes old when it reaches you.",
-  "The statue has been on the same page since you arrived.",
 ]);
 const sky: Sky = new Sky(line);
 const projects = watchProjects(line);
@@ -90,10 +89,6 @@ document.addEventListener("click", ({ target }) => {
   jumping = true;
   setTimeout(() => (jumping = false), 1200);
 });
-
-find("#top img").addEventListener("click", () =>
-  line.now("The statue does not look up from its book."),
-);
 
 // Touch the empty sky and it answers.
 let pressed = { x: 0, y: 0 };

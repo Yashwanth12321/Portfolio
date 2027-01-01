@@ -12,7 +12,7 @@ const items = await loadLately().catch((error) => {
 ---
 
 <div id="lately">
-  <h2>Lately</h2>
+  <h2>Lately <span>(fetched from GitHub)</span></h2>
   <p id="quiet" hidden={items.length > 0}>No activity in the last {QUIET_DAYS} days.</p>
   <ul hidden={!items.length}>
     {

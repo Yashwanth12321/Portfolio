@@ -213,6 +213,12 @@ export class Sky {
     const margin = this.margin();
     const inMargin = margin >= 130;
     const size = inMargin ? Math.min(150, margin - 56) : 92;
+    // With no margin, it takes the empty corner beside the GitHub button.
+    const button = find("#top .github").getBoundingClientRect();
+    const beside = {
+      x: button.right - size,
+      y: scrollY + button.top + (button.height - size) / 2,
+    };
     const onLeft = Math.random() < 0.5;
     this.chart = {
       name,
@@ -222,8 +228,8 @@ export class Sky {
         ? onLeft
           ? (margin - size) / 2
           : innerWidth - (margin + size) / 2
-        : innerWidth - size - 34,
-      y: inMargin ? random(0.2, 0.62) * innerHeight : 112,
+        : beside.x,
+      y: inMargin ? random(0.2, 0.62) * innerHeight : beside.y,
       startedAt: performance.now(),
     };
     this.redraw();
