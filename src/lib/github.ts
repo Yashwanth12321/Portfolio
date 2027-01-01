@@ -20,7 +20,7 @@ type Options = {
   user: string;
   /** Read-only token. Without it, only public repos can be seen. */
   token?: string;
-  notes?: Record<string, { name?: string; about?: string }>;
+  notes?: Record<string, { about: string }>;
   hidden?: string[];
   count?: number;
   fetcher?: typeof fetch;
@@ -83,7 +83,7 @@ export async function fetchLately({
 
   const items = await Promise.all(
     recent.map(async (repo): Promise<LatelyItem> => {
-      const name = notes[repo.name]?.name ?? repo.name;
+      const { name } = repo;
       const when = repo.pushed_at!;
       if (repo.private) return { name, when };
 
